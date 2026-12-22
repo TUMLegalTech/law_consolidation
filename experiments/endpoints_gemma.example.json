@@ -1,0 +1,11 @@
+{
+  "schema_version": "mv_law_local_endpoints_v1",
+  "endpoints": [
+    {
+      "name": "gemma-tp2",
+      "api_base": "http://127.0.0.1:8003/v1",
+      "max_parallel_requests": 8,
+      "runtime_condition": "vllm032_bf16_tp2"
+    }
+  ]
+}

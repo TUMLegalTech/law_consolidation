@@ -1,0 +1,98 @@
+{
+  "schema_version": "mv_law_paper_claim_reference_v1",
+  "deterministic_temporal_lag": {
+    "verification_status": "verifiable_from_bundled_inputs",
+    "lag_summary_schema_version": "mv_law_temporal_lag_result_v1",
+    "lag_protocol": "reviewed_temporal_inputs_v1",
+    "distribution_cohort": "non-excluded cases",
+    "cohort_counts": {
+      "input_case_count": 1862,
+      "excluded_case_count": 89,
+      "comparable_case_count": 1773
+    },
+    "cohort_counts_by_law": {
+      "bgb": {
+        "input_case_count": 265,
+        "excluded_case_count": 1,
+        "comparable_case_count": 264
+      },
+      "stgb": {
+        "input_case_count": 279,
+        "excluded_case_count": 0,
+        "comparable_case_count": 279
+      },
+      "estg": {
+        "input_case_count": 951,
+        "excluded_case_count": 87,
+        "comparable_case_count": 864
+      },
+      "hgb": {
+        "input_case_count": 367,
+        "excluded_case_count": 1,
+        "comparable_case_count": 366
+      }
+    },
+    "documentary_visibility_bins": {
+      "measure": "to_date - gold_date",
+      "cohort": "non-excluded cases",
+      "bin_order": [
+        "before_effective_date",
+        "same_day",
+        "days_1_to_7",
+        "days_8_to_30",
+        "days_31_to_180",
+        "days_over_180"
+      ],
+      "definitions": {
+        "before_effective_date": "lag_days < 0",
+        "same_day": "lag_days == 0",
+        "days_1_to_7": "1 <= lag_days <= 7",
+        "days_8_to_30": "8 <= lag_days <= 30",
+        "days_31_to_180": "31 <= lag_days <= 180",
+        "days_over_180": "lag_days > 180"
+      },
+      "by_law": {
+        "bgb": {
+          "before_effective_date": 1,
+          "same_day": 223,
+          "days_1_to_7": 36,
+          "days_8_to_30": 1,
+          "days_31_to_180": 3,
+          "days_over_180": 0
+        },
+        "stgb": {
+          "before_effective_date": 21,
+          "same_day": 178,
+          "days_1_to_7": 57,
+          "days_8_to_30": 21,
+          "days_31_to_180": 2,
+          "days_over_180": 0
+        },
+        "estg": {
+          "before_effective_date": 16,
+          "same_day": 334,
+          "days_1_to_7": 273,
+          "days_8_to_30": 218,
+          "days_31_to_180": 22,
+          "days_over_180": 1
+        },
+        "hgb": {
+          "before_effective_date": 2,
+          "same_day": 242,
+          "days_1_to_7": 90,
+          "days_8_to_30": 23,
+          "days_31_to_180": 9,
+          "days_over_180": 0
+        }
+      },
+      "all_laws": {
+        "before_effective_date": 40,
+        "same_day": 977,
+        "days_1_to_7": 456,
+        "days_8_to_30": 263,
+        "days_31_to_180": 36,
+        "days_over_180": 1
+      }
+    }
+  }
+}

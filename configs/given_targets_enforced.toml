@@ -1,0 +1,23 @@
+# Table 1, Section 5.3 and Appendix B, with reviewed targets: NOT blind. The planning prompt lists the reviewed target
+# provisions of every unit, target lookup locates them directly, and no change may touch a node outside the reviewed
+# targets of the units of its execution batch. A rewrite that does fails validation (the model is told and may revise
+# up to twice); a batch that still changes such a node is rolled back, and its units are not applied. Contract, seal
+# and score carry the label "oracle_targets"; results of this configuration are never pooled with blind runs.
+schema_version = "mv_law_reviewer_config_v1"
+jobs = 8
+plan_path_concurrency = 2
+response_protocol = "bounded_structured_16k_v1"
+scoring_protocol = "legacy_v6_batch_attribution"
+information_condition = "oracle_targets"
+given_targets_check = "enforce"
+
+[paths]
+application_manifest = "../data/application.json"
+evaluation_manifest = "../data/evaluation.json"
+lag_manifest = "../data/lag.json"
+provider_profiles = "local_endpoint.yaml"
+
+[[models]]
+alias = "qwen36"
+profile = "local_qwen36_fp8_bounded_tokens"
+weight = 1.0

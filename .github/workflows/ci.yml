@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  ANTHROPIC_API_KEY: ""
+  DEEPINFRA_TOKEN: ""
+  OPENAI_API_KEY: ""
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.9.0"
+          enable-cache: true
+
+      - name: Run the zero-cost reviewer reproduction
+        run: ./scripts/reproduce.sh offline runs/ci-offline
+
+      - name: Build wheel and source distribution
+        run: uv run --frozen python -m build
+
+      - name: Verify the built source distribution in isolation
+        run: |
+          archive=$(find dist -maxdepth 1 -type f -name '*.tar.gz' -print -quit)
+          test -n "$archive"
+          extract_root=$(mktemp -d)
+          tar -xzf "$archive" -C "$extract_root"
+          package_root=$(find "$extract_root" -mindepth 1 -maxdepth 1 -type d -print -quit)
+          test -n "$package_root"
+          cd "$package_root"
+          bash scripts/reproduce.sh offline runs/sdist-check
+
+      - name: Verify the container without provider access
+        run: |
+          docker build --tag mv-law-reviewer-ci .
+          docker run --rm mv-law-reviewer-ci data verify
+
+      - name: Record and verify distribution checksums
+        run: |
+          cd dist
+          sha256sum *.tar.gz *.whl > SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mv-law-reviewer-distributions
+          path: dist/
+          if-no-files-found: error
